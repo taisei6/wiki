@@ -34,3 +34,12 @@ configuration:
         tertiary: "#84a59d"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#b3aa0288"
+plugins:
+  # 左のメニュー：セクション（01_ などの番号つきフォルダ）を番号の順に並べ、最初から開いておく
+  - source: "@quartz-community/explorer"
+    enabled: true
+    options:
+      folderDefaultState: open
+      sort:
+        - folder
+        - name
