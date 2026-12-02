@@ -1,2 +1,5 @@
+# ビルドのときに TK Design Book から取ってくる（deploy.yml）。Wiki には置かない
+quartz/static/tokens.css
+
 # 公開のときに scripts/planned_pages.py が作る（deploy.yml）。手で直さない
 content/01_AI関連/01_Wiki運営/書く予定のページ.md

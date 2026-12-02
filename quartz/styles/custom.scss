@@ -1,20 +1,49 @@
 @use "./variables.scss" as *;
 
-// 共通デザインガイドライン（~/Projects/_ai-principles/design-guidelines.md）の値を当てはめる。
-// 章の番号はガイドラインの章。
+// 書体と色は TK Design Book（https://taisei6.github.io/design/）の値を使う。
+// tokens.css は Wiki に置かず、ビルドのときに公開中のものを取ってくる（.github/workflows/deploy.yml）。
+// こうすると、ルールブックと Wiki がいつも同じ値を使う。値を変えるときは ~/Projects/design 側で変える。
+@use "../static/tokens";
 
-// 1章 書体：Webフォントは使わず、端末にある書体で表示する
+// 文字の大きさ・行送り・字数・余白は、まだ共通デザインガイドライン
+// （~/Projects/_ai-principles/design-guidelines.md）の値のまま。章の番号はガイドラインの章。
+
+// 書体：ルールブックの --family-sans（Helvetica Neue × 游ゴシック体、ない端末は Inter × IBM Plex Sans JP）
+// Inter と IBM Plex Sans JP の読み込みは quartz.config.yaml の fonts で指定している
 :root {
-  --bodyFont: Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
-  --headerFont: Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
-  --titleFont: Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
-  --codeFont: ui-monospace, Menlo, Consolas, monospace !important;
+  --bodyFont: var(--family-sans);
+  --headerFont: var(--family-sans);
+  --titleFont: var(--family-sans);
+  --codeFont: var(--family-mono);
 }
 
-// 1章 本文：16px、行送り1.8倍、游ゴシックは Medium、禁則は厳しく
+// 色：Quartz の色の変数を、ルールブックの役割に結びつける。
+// 明るい表示だけ。暗い表示はルールブックに値がまだないので、Quartz の標準のまま（quartz.config.yaml）
+:root:not([saved-theme="dark"]) {
+  --light: var(--elevation-surface); // 地
+  --lightgray: var(--color-border); // 区切りの線、部品の縁
+  --gray: var(--color-text-subtlest); // 補足、日付、メニューの見出し
+  --darkgray: var(--color-text); // 本文
+  --dark: var(--color-text); // 題名、見出し
+  // Quartz は --secondary をサイト名・パンくず・メニュー・バックリンク・タグの文字に使う。
+  // ナビは青くしないので本文の色にし、文中のリンクだけ下の「リンク」で青にする
+  --secondary: var(--color-text);
+  --tertiary: var(--color-text-selected); // メニューの現在地、マウスを重ねたとき
+  --highlight: var(--color-background-neutral-subtle-hovered); // 押せるものに重ねる面
+  --textHighlight: var(--color-background-selected); // 文字の選択、==強調==（仮。ルールブックに決まりがない）
+}
+
+// フォーカス：青い 2px の枠を 2px 離して付ける
+:focus-visible {
+  outline: var(--border-width-focused) solid var(--color-border-focused);
+  outline-offset: 2px;
+}
+
+// 1章 本文：16px、行送り1.8倍、禁則は厳しく。
+// 太さは 400。游ゴシック体は tokens.css の別名 YuGo で 400 が Medium になる
 body {
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.8;
   line-break: strict;
 }
@@ -90,7 +119,7 @@ footer {
   line-height: 1.6;
 }
 
-// 2章 罫線は薄いグレー
+// 罫線：ルールブックの --color-border（上の --lightgray を通して当たる）
 article table {
   th,
   td {
@@ -102,22 +131,33 @@ article hr {
   border-color: var(--lightgray);
 }
 
-// 2章 リンク：文字は本文と同じ色にし、信号の橙（#F05A24）の下線で示す。
+// リンク：文中のリンクは青い文字と下線で示す（色だけに頼らない）。訪問済みは紫。
 // 見出しの横の印（role="anchor"）とタグは除く
 article a:not([role="anchor"]):not(.tag-link),
 .page-footer a,
 footer a {
-  color: var(--darkgray);
+  color: var(--darkgray); // 暗い表示ではこの色（ルールブックに暗い表示の値がまだない）
   background-color: transparent;
   padding: 0;
   border-radius: 0;
   text-decoration: underline;
-  text-decoration-color: #f05a24;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 
-  &:hover {
-    color: var(--tertiary);
+  :root:not([saved-theme="dark"]) & {
+    color: var(--color-link);
+  }
+
+  :root:not([saved-theme="dark"]) &:visited {
+    color: var(--color-link-visited);
+  }
+
+  :root:not([saved-theme="dark"]) &:active {
+    color: var(--color-link-pressed);
+  }
+
+  :root:not([saved-theme="dark"]) &:visited:active {
+    color: var(--color-link-visited-pressed);
   }
 }
 

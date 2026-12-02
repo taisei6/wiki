@@ -4,16 +4,24 @@ configuration:
   locale: ja-JP
   baseUrl: taisei6.github.io/wiki
   analytics: null
+  # 書体は TK Design Book の --family-sans を quartz/styles/custom.scss で当てる。
+  # ここでは、Helvetica Neue と游ゴシック体がない端末のための Web フォント（Inter と IBM Plex Sans JP）を
+  # Google Fonts から読み込むだけ。手前の書体で表示できない文字があるときだけダウンロードされる。
+  # IBM Plex Sans JP は読み込む枠が interface しかないので、そこに置いている。
+  fonts:
+    fontOrigin: googleFonts
+    header: { name: Inter, weights: [400, 700], includeItalic: false }
+    body: { name: Inter, weights: [400, 700], includeItalic: false }
+    interface: { name: IBM Plex Sans JP, weights: [400, 700] }
   theme:
-    # 共通デザインガイドライン：Webフォントは使わない。書体は quartz/styles/custom.scss で指定する
     fontOrigin: local
     typography:
       header: Helvetica
       body: Helvetica
       code: Menlo
     colors:
-      # 明るい背景：ガイドライン 2章の色（無彩色の本体＋信号の橙1色）
-      # secondary はリンクなどの文字色。本文と同じ色にし、橙の下線は custom.scss で付ける
+      # 明るい背景：custom.scss で TK Design Book の色の役割に上書きしている（ここの値は使われない）。
+      # og 画像（SNS 用のサムネイル）など、一部のプラグインはここの値を直接使う
       lightMode:
         light: "#FFFFFF"
         lightgray: "#E2E2E2"
