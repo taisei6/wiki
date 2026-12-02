@@ -65,8 +65,7 @@ plugins:
     layout:
       position: afterBody
       priority: 20
-  # ダークモードと読書モードのボタンは、TK Design Book にないので出さない。
-  # ダークモードはルールブックの暗い値をつないでから戻す
+  # ダークモードと読書モードのボタンは、TK Design Book にないので出さない
   - source: "@quartz-community/darkmode"
     enabled: false
   - source: "@quartz-community/reader-mode"
@@ -77,4 +76,12 @@ plugins:
       repo: github:taisei6/wiki
       subdir: plugins/toc-current
       name: toc-current
+    enabled: true
+  # ページのタグは、プロパティの箱をやめて、題名の下にタグだけを並べる。
+  # note-properties は前置き（frontmatter）を読むので止めずに、箱だけ隠す
+  - source: "@quartz-community/note-properties"
+    enabled: true
+    options:
+      hidePropertiesView: true
+  - source: "@quartz-community/tag-list"
     enabled: true

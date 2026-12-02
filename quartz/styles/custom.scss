@@ -389,16 +389,20 @@ body {
   color: var(--color-text-subtle);
 }
 
-// ページ情報（タグなど）
-.page-header .note-properties {
+// タグの群（components/tag-group）：題名の下にタグだけを並べる。
+// プロパティの箱は出さない（quartz.config.yaml の note-properties）。間は Atlassian の Tag group と同じ 8
+.page-header ul.tags {
   order: 4;
-  width: 100%;
-  max-width: var(--layout-measure);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin: var(--space-5) 0 0;
-  background: var(--elevation-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-8);
-  font: var(--font-ui);
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    margin: 0;
+  }
 }
 
 // ----- 本文の列（640px） -----
@@ -486,7 +490,7 @@ body {
       grid-area: tags;
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-1);
+      gap: var(--space-2);
       margin: var(--space-1) 0 0;
       padding: 0;
       list-style: none;
@@ -1061,6 +1065,7 @@ a.internal.tag-link {
   background: transparent;
   white-space: nowrap;
   vertical-align: middle;
+  margin: 0;
 
   // Atlassian の Tag は文字の前に「#」を付けない（Quartz の既定は付ける）
   &::before {
