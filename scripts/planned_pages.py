@@ -36,8 +36,9 @@ for p in CONTENT.rglob('*.md'):
         continue  # 下書きは公開されないので「ない」ものとして扱う
     pages[p.relative_to(CONTENT).with_suffix('').as_posix()] = (title_of(p, text), text)
 
-paths = {k.lower() for k in pages}
-names = {k.rsplit('/', 1)[-1].lower() for k in pages}
+out_key = OUT.relative_to(CONTENT).with_suffix('').as_posix()
+paths = {k.lower() for k in pages} | {out_key.lower()}  # このページ自体へのリンクは「ある」ものとする
+names = {k.rsplit('/', 1)[-1].lower() for k in paths}
 
 
 def exists(target):
