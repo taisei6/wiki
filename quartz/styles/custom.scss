@@ -110,3 +110,29 @@ article hr {
     padding-right: 0;
   }
 }
+
+// 左のメニュー：一番上の段（セクション）は区切りの見出しとして表示し、クリックや開閉はさせない
+.explorer ul:not(.nav-folder-children) > li.nav-folder {
+  margin-top: 16px;
+
+  > .folder-container {
+    pointer-events: none;
+
+    .folder-icon {
+      display: none;
+    }
+
+    .folder-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+  }
+
+  > .folder-outer > ul {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+}
