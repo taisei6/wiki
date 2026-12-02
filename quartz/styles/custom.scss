@@ -618,6 +618,8 @@ body {
       opacity: 1;
       text-decoration: none;
       background: none;
+      // Atlassian の目次は色をすぐ切り替える（Quartz の 0.3 秒のフェードを外す）
+      transition: none;
 
       &:hover {
         color: var(--color-text-subtle);
@@ -1039,18 +1041,25 @@ a:hover {
   }
 }
 
-// ----- タグ（components/label の tag）：縁だけで、地と文字に色を付けない -----
+// ----- タグ（components/tag）：縁だけで、地と文字に色を付けない -----
+// 形と色は Atlassian の Tag（高さ 20、上下 2・左右 3 の余白、文字 12/16、縁は accent.gray.subtle）
 a.internal.tag-link {
   display: inline-block;
+  box-sizing: border-box;
   height: 20px;
-  padding: 0 var(--space-1);
-  font: 400 var(--size-12) / 18px var(--family-sans);
+  padding: 2px 3px;
+  font: 400 var(--size-12) / 16px var(--family-sans);
   color: var(--color-text);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-accent-gray-subtle);
   border-radius: var(--radius-4);
   background: transparent;
   white-space: nowrap;
   vertical-align: middle;
+
+  // Atlassian の Tag は文字の前に「#」を付けない（Quartz の既定は付ける）
+  &::before {
+    content: none;
+  }
 
   &:hover {
     color: var(--color-text);
