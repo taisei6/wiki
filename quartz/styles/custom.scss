@@ -422,6 +422,11 @@ body {
   padding: 0;
 }
 
+// 中身のない段落（タグ一覧のページに出る）は、余白だけが残るので出さない
+.page > #quartz-body .center .markdown-rendered > p:empty {
+  display: none;
+}
+
 // 本文が空のとき（タグのページなど）は、一覧を帯の下 48 から始める（記事の本文と同じ位置）
 .page > #quartz-body .center > .popover-hint > article:not(:has(.markdown-rendered > *)) + .page-listing {
   margin-top: 0;
@@ -490,6 +495,8 @@ body {
       grid-area: tags;
       display: flex;
       flex-wrap: wrap;
+      // Quartz の tag-list は一覧のタグを右に寄せるので、題名の下の左から並べ直す
+      justify-content: flex-start;
       gap: var(--space-2);
       margin: var(--space-1) 0 0;
       padding: 0;
@@ -515,6 +522,25 @@ body {
   & > h2 {
     margin: 0 0 var(--space-3);
     font: var(--font-h3);
+  }
+
+  // 見出しの中のタグは、札にせず見出しの文字にする（一覧の題名と同じく、押せることは hover で示す）
+  & > h2 > a.tag-link {
+    display: inline;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+    color: var(--color-text);
+    background: none;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-link);
+      background: none;
+      text-decoration: underline;
+    }
   }
 
   & > .page-listing {
