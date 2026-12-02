@@ -5,9 +5,9 @@
 
 // 1章 書体：Webフォントは使わず、端末にある書体で表示する
 :root {
-  --bodyFont: "Helvetica Neue", Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
-  --headerFont: "Helvetica Neue", Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
-  --titleFont: "Helvetica Neue", Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
+  --bodyFont: Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
+  --headerFont: Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
+  --titleFont: Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
   --codeFont: ui-monospace, Menlo, Consolas, monospace !important;
 }
 
@@ -23,15 +23,20 @@ body {
 .center article {
   max-width: 40em;
 
-  > p,
-  > ul,
-  > ol,
-  > blockquote,
-  > h1,
-  > h2,
-  > h3,
-  > h4 {
+  p,
+  ul,
+  ol,
+  blockquote,
+  h1,
+  h2,
+  h3,
+  h4 {
     max-width: 30em;
+  }
+
+  p,
+  li {
+    line-height: 1.8;
   }
 }
 
