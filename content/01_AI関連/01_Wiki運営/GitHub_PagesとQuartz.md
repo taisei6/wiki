@@ -1,6 +1,6 @@
 ---
 title: GitHub PagesとQuartz
-tags: [学習中]
+tags: [学習中, 知識]
 ---
 
 Markdown で書いたメモを、GitHub に置くだけで Web サイトとして公開する組み合わせ。Quartz がメモからサイトを組み立て、GitHub Pages が無料で公開する。このWiki自体がこの仕組みで動いている。

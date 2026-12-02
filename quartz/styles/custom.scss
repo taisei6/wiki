@@ -149,6 +149,12 @@ footer a {
     }
   }
 
+  // セクションは区切りなので、メニューを閉じて始めても常に開いておく
+  > .folder-outer {
+    grid-template-rows: 1fr !important;
+    visibility: visible !important;
+  }
+
   > .folder-outer > ul {
     margin-left: 0;
     padding-left: 0;

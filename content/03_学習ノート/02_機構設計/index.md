@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 機構設計
 ---
 

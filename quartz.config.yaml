@@ -36,11 +36,12 @@ configuration:
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#b3aa0288"
 plugins:
-  # 左のメニュー：セクション（01_ などの番号つきフォルダ）を番号の順に並べ、最初から開いておく
+  # 左のメニュー：番号つきフォルダを番号の順に並べる。フォルダは閉じて始め、
+  # セクション（一番上の段）だけは custom.scss で常に開いておく
   - source: "@quartz-community/explorer"
     enabled: true
     options:
-      folderDefaultState: open
+      folderDefaultState: collapsed
       sort:
         - folder
         - name
