@@ -418,6 +418,11 @@ body {
   padding: 0;
 }
 
+// 本文が空のとき（タグのページなど）は、一覧を帯の下 48 から始める（記事の本文と同じ位置）
+.page > #quartz-body .center > .popover-hint > article:not(:has(.markdown-rendered > *)) + .page-listing {
+  margin-top: 0;
+}
+
 // ----- ページの一覧（フォルダ・タグのページ）：行を罫線で区切る -----
 .page-listing {
   margin-top: var(--space-10);
@@ -499,7 +504,8 @@ body {
   color: var(--color-text-subtle);
 }
 
-.page > #quartz-body .center > .popover-hint > div > div {
+// 一覧（.page-listing）の中の div には当てない
+.page > #quartz-body .center > .popover-hint > div:not(.page-listing) > div {
   margin-top: var(--space-10);
 
   & > h2 {
