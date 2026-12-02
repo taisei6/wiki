@@ -102,11 +102,11 @@ article hr {
   border-color: var(--lightgray);
 }
 
-// 3章 画面の左右の余白：スマホは16px
+// 3章 画面の左右の余白：スマホは16px。Quartz の標準（#quartz-body の padding: 0 1rem）がすでに16pxなので、
+// 本文の列には余白を足さない
 @media #{$mobile} {
-  .center,
   .page > #quartz-body .center {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 0;
+    padding-right: 0;
   }
 }
