@@ -1,6 +1,6 @@
 extends: default
 configuration:
-  pageTitle: 学習Wiki
+  pageTitle: TK Wiki
   locale: ja-JP
   baseUrl: taisei6.github.io/wiki
   analytics: null
@@ -53,3 +53,21 @@ plugins:
       sort:
         - folder
         - name
+  # 骨格は TK Design Book と同じにする：右の列は目次だけ。
+  # グラフとバックリンクは本文の下に置く
+  - source: "@quartz-community/graph"
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 10
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 20
+  # ダークモードと読書モードのボタンは、TK Design Book にないので出さない。
+  # ダークモードはルールブックの暗い値をつないでから戻す
+  - source: "@quartz-community/darkmode"
+    enabled: false
+  - source: "@quartz-community/reader-mode"
+    enabled: false

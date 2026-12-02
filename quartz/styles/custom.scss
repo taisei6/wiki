@@ -1,278 +1,303 @@
 @use "./variables.scss" as *;
 
-// 書体と色は TK Design Book（https://taisei6.github.io/design/）の値を使う。
-// tokens.css は Wiki に置かず、ビルドのときに公開中のものを取ってくる（.github/workflows/deploy.yml）。
-// こうすると、ルールブックと Wiki がいつも同じ値を使う。値を変えるときは ~/Projects/design 側で変える。
+// TK Wiki の見た目は、TK Design Book（https://taisei6.github.io/design/）をそのまま写す。
+// 値は tokens.css から使う。tokens.css は Wiki に置かず、ビルドのときに公開中のものを取ってくる
+// （.github/workflows/deploy.yml）。値を変えるときは ~/Projects/design 側で変える。
+// 形は Design Book の src/layouts/*.astro、src/components/*.astro、src/styles/base.css に合わせた。
 @use "../static/tokens";
 
-// 文字の大きさ・行送り・字数・余白は、まだ共通デザインガイドライン
-// （~/Projects/_ai-principles/design-guidelines.md）の値のまま。章の番号はガイドラインの章。
+// ============================================================================
+// 1. 値：Quartz の変数を、ルールブックの役割に結びつける
+// ============================================================================
 
-// 書体：ルールブックの --family-sans（Helvetica Neue × 游ゴシック体、ない端末は Inter × IBM Plex Sans JP）
-// Inter と IBM Plex Sans JP の読み込みは quartz.config.yaml の fonts で指定している
 :root {
+  // 書体：Helvetica Neue × 游ゴシック体（ない端末は Inter × IBM Plex Sans JP。quartz.config.yaml の fonts）
   --bodyFont: var(--family-sans);
   --headerFont: var(--family-sans);
   --titleFont: var(--family-sans);
   --codeFont: var(--family-mono);
-}
 
-// 色：Quartz の色の変数を、ルールブックの役割に結びつける。
-// 明るい表示だけ。暗い表示はルールブックに値がまだないので、Quartz の標準のまま（quartz.config.yaml）
-:root:not([saved-theme="dark"]) {
+  // 色
   --light: var(--elevation-surface); // 地
   --lightgray: var(--color-border); // 区切りの線、部品の縁
-  --gray: var(--color-text-subtlest); // 補足、日付、メニューの見出し
+  --gray: var(--color-text-subtlest); // 補足、日付
   --darkgray: var(--color-text); // 本文
   --dark: var(--color-text); // 題名、見出し
-  // Quartz は --secondary をサイト名・パンくず・メニュー・バックリンク・タグの文字に使う。
-  // ナビは青くしないので本文の色にし、文中のリンクだけ下の「リンク」で青にする
+  // Quartz は --secondary をサイト名・パンくず・メニュー・タグの文字に使う。ナビは青くしない
   --secondary: var(--color-text);
-  // Quartz は --tertiary を、グラフの訪れたページの輪、検索で当たった語の地、マウスを重ねたときの文字に使う。
-  // グラフの点は中立の色にする決まりなので中立にし、マウスを重ねたときの文字は下の「マウスを重ねたとき」で戻す
+  // Quartz は --tertiary をグラフの訪れたページの輪、検索で当たった語の地、マウスを重ねたときの文字に使う。
+  // グラフの点は中立の色にする決まりなので中立にする（マウスを重ねたときの文字は「部品」で戻す）
   --tertiary: var(--color-chart-neutral);
   --highlight: var(--color-background-neutral-subtle-hovered); // 押せるものに重ねる面
-  --textHighlight: var(--color-background-accent-yellow-subtler); // ==語== のハイライト（文字はふつうの色）
+  --textHighlight: var(--color-background-accent-yellow-subtler); // ==語== のハイライト
 }
 
-// フォーカス：青い 2px の枠を 2px 離して付ける
+html {
+  color-scheme: light;
+  scroll-padding-top: calc(var(--layout-header) + var(--space-6));
+}
+
+// 枠の外は sunken、枠の中は surface（Base.astro）
+body {
+  background: var(--elevation-surface-sunken);
+  color: var(--color-text);
+  font: var(--font-body);
+  line-break: strict;
+}
+
+// フォーカスは青い 2px の枠を 2px 離して付ける
 :focus-visible {
   outline: var(--border-width-focused) solid var(--color-border-focused);
   outline-offset: 2px;
 }
 
-// 1章 本文：16px、行送り1.8倍、禁則は厳しく。
-// 太さは 400。游ゴシック体は tokens.css の別名 YuGo で 400 が Medium になる
-body {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.8;
-  line-break: strict;
-}
-
-// 1章 1行の字数：文章は目安30字、表と図は上限40字
-.center article {
-  max-width: 40em;
-
-  p,
-  ul,
-  ol,
-  blockquote,
-  h1,
-  h2,
-  h3,
-  h4 {
-    max-width: 30em;
-  }
-
-  p,
-  li {
-    line-height: 1.8;
-  }
-}
-
-// 1章・3章 見出し：1.2倍ずつ、行送り1.4倍、上の余白を下より大きく
-article h1,
-.article-title {
-  font-size: 28px;
-  line-height: 1.4;
-  font-weight: 700;
-}
-
-article h2 {
-  font-size: 23px;
-  line-height: 1.4;
-  font-weight: 700;
-  margin: 30px 0 12px;
-}
-
-article h3 {
-  font-size: 19px;
-  line-height: 1.4;
-  font-weight: 700;
-  margin: 25px 0 10px;
-}
-
-// 3章 段落：字下げせず、段落のあいだは半行（14px）
-article p {
-  margin: 0 0 14px;
-}
-
-article li {
-  margin: 4px 0;
-}
-
-// 3章 図・表の上下は24px
-article .table-container,
-article pre,
-article .katex-display,
-article figure,
-article pre:has(> code.mermaid) {
-  margin-top: 24px;
-  margin-bottom: 24px;
-}
-
-// 1章 注釈・キャプション：13px、行送り1.6倍
-.content-meta,
-article .footnotes,
-.page-footer,
-footer {
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-// 罫線：ルールブックの --color-border（上の --lightgray を通して当たる）
-article table {
-  th,
-  td {
-    border-color: var(--lightgray);
-  }
-}
-
-article hr {
-  border-color: var(--lightgray);
-}
-
-// リンク：文中のリンクは青い文字と下線で示す（色だけに頼らない）。訪問済みは紫。
-// 見出しの横の印（role="anchor"）とタグは除く
-article a:not([role="anchor"]):not(.tag-link),
-.page-footer a,
-footer a {
-  color: var(--darkgray); // 暗い表示ではこの色（ルールブックに暗い表示の値がまだない）
-  background-color: transparent;
-  padding: 0;
-  border-radius: 0;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-
-  :root:not([saved-theme="dark"]) & {
-    color: var(--color-link);
-  }
-
-  :root:not([saved-theme="dark"]) &:visited {
-    color: var(--color-link-visited);
-  }
-
-  :root:not([saved-theme="dark"]) &:active {
-    color: var(--color-link-pressed);
-  }
-
-  :root:not([saved-theme="dark"]) &:visited:active {
-    color: var(--color-link-visited-pressed);
-  }
-}
-
-// ===== Wiki 特有の部品（TK Design Book の「媒体ごとの違い → Wiki（Quartz）」） =====
-// 色は明るい表示だけに当てる。形（角・余白・縁の有無）は両方に当てる
-
-// マウスを重ねたとき：文字の色は変えない（Quartz の標準は --tertiary に変える）
-:root:not([saved-theme="dark"]) {
-  a:hover {
-    color: var(--secondary);
-  }
-
-  .folder-container:hover,
-  .folder-icon:hover {
-    color: inherit;
-  }
-}
-
-// 選んだ文字の範囲は、ブラウザの既定の色のまま（foundations/color「文中のハイライト」）
+// 選んだ文字の範囲は、ブラウザの既定の色のまま
 ::selection {
   background: revert;
   color: revert;
 }
 
-// 注記（callout）：components/section-message。5種類にまとめ、色は地とアイコンだけ。
-// 枠線なし、角 8px、余白 16px、アイコンと文字の間 12px
-.callout {
-  border: none;
-  border-radius: var(--radius-8);
-  padding: 0 var(--space-4);
+// ============================================================================
+// 2. 骨格：ヘッダー ／ 左ナビ ＋（題名の帯 ／ 本文の列 ＋ 目次）
+//    Quartz の左右の列と中央を display: contents でほどき、中身を1つのグリッドに並べ直す
+// ============================================================================
+
+.page {
+  max-width: none;
 }
 
-.callout-title {
-  gap: var(--space-3);
+.page > #quartz-body {
+  max-width: var(--layout-frame);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0;
+  background: var(--elevation-surface);
+  border-inline: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: var(--layout-nav) minmax(0, 1fr) calc(var(--layout-toc) + var(--layout-gutter));
+  grid-template-rows: var(--layout-header) auto auto auto 1fr;
+  grid-template-areas: none;
+  gap: 0;
+
+  // ヘッダーの帯（地と下の線）。中身（サイト名・検索）はこの上に重ねる
+  &::before {
+    content: "";
+    grid-row: 1;
+    grid-column: 1 / -1;
+    position: sticky;
+    top: 0;
+    z-index: 19;
+    background: var(--elevation-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  & > .sidebar.left,
+  & > .center {
+    display: contents;
+  }
+
+  & > .center > hr {
+    display: none;
+  }
+
+  & .mobile-only {
+    display: none;
+  }
 }
 
-.callout-title .callout-title-inner {
-  font-weight: 700;
-}
+// ----- ヘッダー：サイト名（四角の印＋名前） -----
+.page > #quartz-body .page-title {
+  grid-row: 1;
+  grid-column: 1;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  align-self: center;
+  margin: 0;
+  padding: 0 var(--space-6);
+  font: 600 15px / 1 var(--family-sans);
 
-:root:not([saved-theme="dark"]) {
-  // 情報：note, abstract, info, todo, tip, question, example, quote と、知らない種類すべて
-  .callout {
-    --bg: var(--color-background-information);
-    --color: var(--color-icon-information); // アイコンの色
-  }
-
-  .callout[data-callout="success"] {
-    --bg: var(--color-background-success);
-    --color: var(--color-icon-success);
-  }
-
-  .callout[data-callout="warning"] {
-    --bg: var(--color-background-warning);
-    --color: var(--color-icon-warning);
-  }
-
-  .callout[data-callout="failure"],
-  .callout[data-callout="danger"],
-  .callout[data-callout="bug"] {
-    --bg: var(--color-background-danger);
-    --color: var(--color-icon-danger);
-  }
-
-  .callout[data-callout="new"] {
-    --bg: var(--color-background-discovery);
-    --color: var(--color-icon-discovery);
-  }
-
-  // 題名と本文はふつうの文字の色
-  .callout-title > .callout-title-inner,
-  .callout-title > .callout-title-inner > p {
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: var(--color-text);
+    white-space: nowrap;
+  }
+
+  a::before {
+    content: "";
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--color-text);
+    border-radius: 5px;
   }
 }
 
-// タグ：components/label の tag。縁だけで、地と文字に色を付けない
-a.internal.tag-link {
-  display: inline-block;
-  height: 20px;
-  padding: 0 var(--space-1);
-  font: 400 var(--size-12) / 18px var(--family-sans);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-4);
-  background: transparent;
-  white-space: nowrap;
-  vertical-align: middle;
+// ----- ヘッダー：右端に検索 -----
+.page > #quartz-body .sidebar.left > .flex-component {
+  grid-row: 1;
+  grid-column: 2 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  align-self: center;
+  justify-self: end;
+  padding: 0 var(--space-6);
 }
 
-:root:not([saved-theme="dark"]) a.internal.tag-link {
-  color: var(--color-text);
+.search > .search-button {
+  height: 32px;
+  width: 240px;
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  background: var(--elevation-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-6);
+  font: var(--font-ui);
+  color: var(--color-text-subtlest);
 
   &:hover {
-    color: var(--color-text);
+    background: var(--color-background-neutral-subtle-hovered);
+  }
+
+  p {
+    font: inherit;
+  }
+}
+
+// ----- 左ナビ（SideNav.astro） -----
+.page > #quartz-body .explorer {
+  grid-row: 2 / -1;
+  grid-column: 1;
+  position: sticky;
+  top: var(--layout-header);
+  align-self: start;
+  height: calc(100vh - var(--layout-header));
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-4) var(--space-8);
+  border-right: 1px solid var(--color-border);
+  // 左ナビの線が一番下まで届くように
+  min-height: calc(100vh - var(--layout-header));
+}
+
+// 「エクスプローラー」の題名と開閉ボタンは出さない（Design Book の左ナビにない）
+.explorer .desktop-explorer {
+  display: none;
+}
+
+// 広い画面では左ナビを常に出す（Quartz の開閉の仕組みで隠れないようにする）
+@media (min-width: 901px) {
+  .explorer .explorer-content {
+    visibility: visible;
+    max-height: none;
+  }
+}
+
+.explorer .explorer-content ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.explorer .explorer-content ul li {
+  margin: 0;
+}
+
+// 入れ子は 16px ずつ字下げし、木の線は引かない
+.explorer .explorer-content .folder-outer > ul {
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: none;
+}
+
+// ページとフォルダの行
+.explorer .explorer-content li > a,
+.explorer .explorer-content .folder-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-6);
+  font: var(--font-ui);
+  color: var(--color-text-subtle);
+  opacity: 1;
+  text-decoration: none;
+  background: none;
+
+  &:hover {
+    color: var(--color-text-subtle);
     background: var(--color-background-neutral-subtle-hovered);
   }
 }
 
-// ページ情報（Properties）の中のタグは、Quartz が外側にも地を付けるので外す
-.note-properties .multi-select-pill:has(a.note-properties-tag),
-.note-properties .multi-select-pill:has(a.note-properties-tag):hover {
-  background: transparent;
-  padding: 0;
+.explorer .explorer-content .folder-container {
+  cursor: pointer;
+
+  .folder-icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin-left: -2px;
+    color: var(--color-text-subtlest);
+  }
+
+  .folder-title,
+  .folder-button {
+    font: inherit;
+    color: inherit;
+    padding: 0;
+    background: none;
+    border: 0;
+    text-align: left;
+  }
 }
 
-// メニューの現在地：components/navigation-bar。選択中の地・選択中の文字・太字・左端の 2×12px の印
-.explorer-content ul li > a.active {
-  position: relative;
-  display: inline-block;
-  padding: 0 var(--space-2) 0 var(--space-3);
-  margin-left: calc(-1 * var(--space-3));
-  border-radius: var(--radius-6);
+// 一番上の段（セクション）は章の見出し（SideNav の h2）。押せない、開いたまま
+.explorer ul.explorer-ul > li.nav-folder {
+  margin-top: var(--space-2);
+
+  > .folder-container {
+    pointer-events: none;
+    padding: 10px var(--space-3) 6px;
+
+    .folder-icon {
+      display: none;
+    }
+
+    .folder-title {
+      font: 600 var(--size-14) / 20px var(--family-sans);
+      color: var(--color-text);
+      letter-spacing: normal;
+    }
+  }
+
+  > .folder-outer {
+    grid-template-rows: 1fr !important;
+    visibility: visible !important;
+  }
+
+  > .folder-outer > ul {
+    padding-left: 0;
+  }
+}
+
+// 現在地：選択中の地・選択中の文字・太字・左端の 2×12px の印
+.explorer .explorer-content li > a.active {
+  background: var(--color-background-selected);
+  color: var(--color-text-selected);
   font-weight: 600;
+
+  &:hover {
+    background: var(--color-background-selected-hovered);
+  }
 
   &::before {
     content: "";
@@ -283,106 +308,796 @@ a.internal.tag-link {
     height: 12px;
     margin-top: -6px;
     border-radius: 0 2px 2px 0;
-  }
-}
-
-// 一番上の段には左の余白がなく、はみ出した分が切れるので、左にずらさない
-.explorer-content ul.explorer-ul > li > a.active {
-  margin-left: 0;
-}
-
-:root:not([saved-theme="dark"]) .explorer-content ul li > a.active {
-  background: var(--color-background-selected);
-  color: var(--color-text-selected);
-
-  &:hover {
-    background: var(--color-background-selected-hovered);
-  }
-
-  &::before {
     background: var(--color-background-selected-bold);
   }
 }
 
-// ページのつながりのグラフ：foundations/figures。点と線は中立、いまのページだけ --color-chart-brand。
-// Quartz はこのクラスの color を読んで点と線を描く（訪れたページの輪は上の --tertiary）
-:root:not([saved-theme="dark"]) {
-  .graph-view.color-fill,
-  .graph-view.color-fill-tag {
-    color: var(--color-chart-neutral);
+// ----- 題名の帯（Band.astro）：パンくず・題名・更新日・ページ情報 -----
+.page > #quartz-body .page-header {
+  grid-row: 2;
+  grid-column: 2 / -1;
+  margin: 0;
+  padding: var(--space-14) var(--layout-gutter) var(--space-12);
+  background: var(--elevation-surface-sunken);
+  border-bottom: 1px solid var(--color-border);
+
+  & > .popover-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.breadcrumb-container {
+  order: 1;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  font: var(--font-caption);
+  color: var(--color-text-subtlest);
+
+  .breadcrumb-element {
+    font: inherit;
   }
 
-  .graph-view.color-fill-focused {
-    color: var(--color-chart-brand);
+  .breadcrumb-element a,
+  .breadcrumb-element p {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    font-weight: 400;
+    color: var(--color-text-subtlest);
+    background: none;
   }
 
-  .graph-view.color-line {
-    color: var(--color-border);
+  .breadcrumb-element a:hover {
+    color: var(--color-text);
   }
 
-  .graph-view.color-line-highlight {
-    color: var(--color-chart-neutral);
+  // 区切りは「/」（Band.astro）
+  // Quartz の区切り（<p> ❯ </p>）は出さない
+  .breadcrumb-element p,
+  .breadcrumb-element svg {
+    display: none;
   }
 
-  .graph-view.color-text {
+  .breadcrumb-element:not(:last-child)::after {
+    content: "/";
+    margin: 0 6px;
+  }
+}
+
+.page-header .article-title {
+  order: 2;
+  margin: var(--space-3) 0 0;
+  font: var(--font-h1);
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+}
+
+// 更新日は小札（chip）
+.page-header .content-meta {
+  order: 3;
+  margin: var(--space-5) 0 0;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-background-neutral);
+  font: var(--font-label);
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--color-text-subtle);
+}
+
+// ページ情報（タグなど）
+.page-header .note-properties {
+  order: 4;
+  width: 100%;
+  max-width: var(--layout-measure);
+  margin: var(--space-5) 0 0;
+  background: var(--elevation-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+  font: var(--font-ui);
+}
+
+// ----- 本文の列（640px） -----
+.page > #quartz-body .center > :is(article, .popover-hint) {
+  grid-row: 3;
+  grid-column: 2;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: calc(var(--layout-measure) + var(--layout-gutter));
+  margin: 0;
+  padding: var(--layout-gutter) 0 0 var(--layout-gutter);
+}
+
+// フォルダとタグのページ：本文（article）と一覧が .popover-hint に包まれている
+.page > #quartz-body .center > .popover-hint > article {
+  margin: 0;
+  padding: 0;
+}
+
+// ----- ページの一覧（フォルダ・タグのページ）：行を罫線で区切る -----
+.page-listing {
+  margin-top: var(--space-10);
+  font: var(--font-ui);
+
+  & > p {
+    margin: 0 0 var(--space-3);
+    font: var(--font-caption);
+    color: var(--color-text-subtlest);
+  }
+
+  & ul.section-ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  & li.section-li {
+    margin: 0;
+    border-bottom: 1px solid var(--color-border);
+
+    & > .section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "desc meta" "tags tags";
+      align-items: baseline;
+      column-gap: var(--space-4);
+      padding: var(--space-3) var(--space-2);
+    }
+
+    & .desc {
+      grid-area: desc;
+    }
+
+    & .desc > :is(h2, h3) {
+      margin: 0;
+      font: var(--font-ui);
+      font-weight: 600;
+    }
+
+    & .desc > :is(h2, h3) > a {
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    & .desc > :is(h2, h3) > a:hover {
+      color: var(--color-link);
+      text-decoration: underline;
+    }
+
+    & .meta {
+      grid-area: meta;
+      margin: 0;
+      font: var(--font-caption);
+      color: var(--color-text-subtlest);
+      opacity: 1;
+    }
+
+    & ul.tags {
+      grid-area: tags;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      margin: var(--space-1) 0 0;
+      padding: 0;
+      list-style: none;
+      &:empty {
+        display: none;
+      }
+    }
+  }
+}
+
+// タグ一覧のページ：件数の行と、タグごとの見出し
+.page > #quartz-body .center > .popover-hint > p {
+  margin: 0;
+  font: var(--font-ui);
+  color: var(--color-text-subtle);
+}
+
+.page > #quartz-body .center > .popover-hint > div > div {
+  margin-top: var(--space-10);
+
+  & > h2 {
+    margin: 0 0 var(--space-3);
+    font: var(--font-h3);
+  }
+
+  & > .page-listing {
+    margin-top: 0;
+  }
+}
+
+// ----- 本文の下：グラフとバックリンク -----
+.page > #quartz-body .page-footer {
+  grid-row: 4;
+  grid-column: 2;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: calc(var(--layout-measure) + var(--layout-gutter));
+  margin: var(--space-16) 0 0;
+  padding: 0 0 0 var(--layout-gutter);
+  display: grid;
+  gap: var(--space-8);
+
+  h3 {
+    margin: 0 0 var(--space-2);
+    font: 700 var(--size-13) / 1.55 var(--family-sans);
     color: var(--color-text);
   }
 }
 
-// Mermaid の図：foundations/figures「流れ図・関係図」。線と矢印は --color-border-bold、
-// 箱は地 --elevation-surface-sunken・縁 --color-border・文字 --color-text。
-// Quartz はビルドのときに図を描き（pele）、色を --pele-* の変数から取る
-:root:not([saved-theme="dark"]) {
-  .mermaid,
-  .mermaid-content {
-    --pele-bg: var(--elevation-surface); // 線の上の文字の地
-    --pele-fg: var(--color-text);
-    --pele-muted: var(--color-text-subtlest);
-    --pele-line: var(--color-border-bold);
-    --pele-surface: var(--elevation-surface-sunken);
-    --pele-surface-alt: var(--elevation-surface-sunken);
-    --pele-border: var(--color-border);
-    --pele-accent: var(--color-border-bold); // 目立たせるのは色ではなく太字で（仮）
+.page-footer .graph .graph-outer {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+}
+
+.page-footer .backlinks ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font: var(--font-ui);
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    padding: var(--space-1) 0;
+    color: var(--color-text-subtle);
+    background: none;
+    font-weight: 400;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-text);
+    }
   }
 }
 
-// 3章 画面の左右の余白：スマホは16px。Quartz の標準（#quartz-body の padding: 0 1rem）がすでに16pxなので、
-// 本文の列には余白を足さない
-@media #{$mobile} {
-  .page > #quartz-body .center {
-    padding-left: 0;
-    padding-right: 0;
-  }
+// ----- 目次（Toc.astro）：左に線、いま読んでいる見出しに印 -----
+.page > #quartz-body .sidebar.right {
+  grid-row: 3 / 5;
+  grid-column: 3;
+  position: static;
+  display: block;
+  height: auto;
+  padding: var(--layout-gutter) var(--layout-gutter) 0 0;
 }
 
-// 左のメニュー：一番上の段（セクション）は区切りの見出しとして表示し、クリックや開閉はさせない
-.explorer ul:not(.nav-folder-children) > li.nav-folder {
-  margin-top: 16px;
+.sidebar.right .toc {
+  position: sticky;
+  top: calc(var(--layout-header) + var(--space-12));
+  font: var(--font-caption);
 
-  > .folder-container {
+  .toc-header {
+    margin: 0 0 var(--space-2);
+    padding: 0;
     pointer-events: none;
 
-    .folder-icon {
+    h3 {
+      margin: 0;
+      font: 700 var(--size-13) / 1.55 var(--family-sans);
+      color: var(--color-text);
+    }
+
+    .fold {
       display: none;
     }
+  }
 
-    .folder-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gray);
-      letter-spacing: 0.05em;
+  ul.toc-content {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: none;
+    border-left: 1px solid var(--color-border);
+    -webkit-mask-image: none;
+    mask-image: none;
+
+    li {
+      margin: 0;
+    }
+
+    li > a {
+      display: block;
+      margin-left: -1px;
+      padding: var(--space-1) 0 var(--space-1) var(--space-3);
+      border-left: 2px solid transparent;
+      color: var(--color-text-subtlest);
+      opacity: 1;
+      font-weight: 400;
+      text-decoration: none;
+      background: none;
+
+      &:hover {
+        color: var(--color-text);
+      }
+
+      &.in-view {
+        color: var(--color-text);
+        font-weight: 600;
+        border-left-color: var(--color-text);
+      }
+    }
+
+    li.depth-1 > a {
+      padding-left: var(--space-6);
+    }
+
+    li.depth-2 > a {
+      padding-left: var(--space-8);
+    }
+
+    // Quartz は見えている見出しをすべて in-view にする。印は一番上の1つだけにする
+    li:has(> a.in-view) ~ li > a.in-view {
+      color: var(--color-text-subtlest);
+      font-weight: 400;
+      border-left-color: transparent;
+    }
+  }
+}
+
+// ----- いちばん下 -----
+.page > #quartz-body > footer {
+  grid-row: 5;
+  grid-column: 2;
+  align-self: end;
+  margin: 0;
+  padding: var(--space-16) var(--layout-gutter) var(--space-12);
+  font: var(--font-caption);
+  color: var(--color-text-subtlest);
+  opacity: 1;
+
+  ul {
+    margin: var(--space-1) 0 0;
+    padding: 0;
+    gap: var(--space-3);
+  }
+
+  a {
+    color: var(--color-text-subtle);
+  }
+}
+
+// ----- 画面の幅ごと（Doc.astro と同じ切り替え） -----
+// 1100px 以下：目次を消す
+@media (max-width: 1100px) {
+  .page > #quartz-body {
+    grid-template-columns: var(--layout-nav) minmax(0, 1fr);
+  }
+
+  .page > #quartz-body .sidebar.right {
+    display: none;
+  }
+}
+
+// 900px 以下：左ナビをたたみ、1列にする（Quartz の左ナビの開閉ボタンを使う）
+@media (max-width: 900px) {
+  .page > #quartz-body {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    border-inline: 0;
+  }
+
+  .page > #quartz-body .page-title {
+    grid-column: 1;
+  }
+
+  .page > #quartz-body .sidebar.left > .flex-component {
+    grid-column: 2;
+    padding: 0 var(--space-2);
+  }
+
+  .search > .search-button {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+
+    p {
+      display: none;
     }
   }
 
-  // セクションは区切りなので、メニューを閉じて始めても常に開いておく
-  > .folder-outer {
-    grid-template-rows: 1fr !important;
-    visibility: visible !important;
+  .page > #quartz-body .explorer {
+    grid-row: 1;
+    grid-column: 3;
+    z-index: 20;
+    top: 0;
+    align-self: center;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 0 var(--layout-gutter-mobile) 0 0;
+    border-right: 0;
   }
 
-  > .folder-outer > ul {
-    margin-left: 0;
-    padding-left: 0;
-    border-left: none;
+  // 左ナビは右上のボタンで開く引き出しにする。
+  // Quartz の引き出しは 800px 以下でしか働かないので、Design Book の区切り（900px）に合わせてここで書く
+  .explorer button.mobile-explorer:not(.hide-until-loaded) {
+    display: flex;
   }
+
+  .explorer .mobile-explorer .lucide-menu {
+    stroke: var(--color-text);
+  }
+
+  // Design Book と同じく、動きをつけずに出し入れする
+  .page > #quartz-body .explorer .explorer-content {
+    position: fixed;
+    inset: var(--layout-header) 0 0 0;
+    box-sizing: border-box;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-4) var(--layout-gutter-mobile) var(--space-8);
+    overflow-y: auto;
+    background: var(--elevation-surface);
+    visibility: visible;
+    transform: none;
+    transition: none;
+    display: none;
+  }
+
+  .page > #quartz-body .explorer:not(.collapsed) > .explorer-content {
+    display: block;
+  }
+
+  // 読み込みが終わるまでは出さない（Quartz の仕組みと同じ）
+  .page > #quartz-body .explorer .hide-until-loaded ~ .explorer-content {
+    display: none;
+  }
+
+  .page > #quartz-body .page-header,
+  .page > #quartz-body .center > :is(article, .popover-hint),
+  .page > #quartz-body .page-footer,
+  .page > #quartz-body > footer {
+    grid-column: 1 / -1;
+  }
+
+  .page > #quartz-body .page-header {
+    padding: var(--space-12) var(--layout-gutter-tablet) var(--space-10);
+  }
+
+  .page > #quartz-body .center > :is(article, .popover-hint),
+  .page > #quartz-body .page-footer {
+    max-width: calc(var(--layout-measure) + 2 * var(--layout-gutter-tablet));
+    padding-left: var(--layout-gutter-tablet);
+    padding-right: var(--layout-gutter-tablet);
+  }
+
+  .page > #quartz-body .center > :is(article, .popover-hint) {
+    padding-top: var(--layout-gutter-tablet);
+  }
+}
+
+@media (max-width: 600px) {
+  .page > #quartz-body .page-title {
+    padding: 0 var(--space-4);
+  }
+
+  .page > #quartz-body .page-header {
+    padding: var(--space-8) var(--layout-gutter-mobile);
+  }
+
+  .page-header .article-title {
+    font-size: var(--size-28);
+    line-height: 1.35;
+  }
+
+  .page > #quartz-body .center > :is(article, .popover-hint),
+  .page > #quartz-body .page-footer,
+  .page > #quartz-body > footer {
+    padding-left: var(--layout-gutter-mobile);
+    padding-right: var(--layout-gutter-mobile);
+  }
+
+  .page > #quartz-body .center > :is(article, .popover-hint) {
+    padding-top: var(--space-8);
+  }
+}
+
+// ============================================================================
+// 3. 本文（base.css の .prose）。Quartz は段落ごとに div.el-* で包む
+// ============================================================================
+
+.markdown-rendered {
+  // 段落などの外側の余白は、包みの間隔だけで決める
+  & > * > :is(p, ul, ol, h1, h2, h3, h4, h5, h6, pre, blockquote, figure, .table-container, .callout, table) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  & > * + * {
+    margin-top: var(--gap-paragraph);
+  }
+
+  // 見出し：h2 の前は区画の間（線あり）、h3 の前はまとまりの間、見出しの後は 8px
+  h2 {
+    font: var(--font-h2);
+    color: var(--color-text);
+  }
+
+  & > .el-h2 {
+    margin-top: var(--gap-section);
+    padding-top: var(--gap-section);
+    border-top: 1px solid var(--color-border);
+  }
+
+  & > .el-h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  h3 {
+    font: var(--font-h3);
+    color: var(--color-text);
+  }
+
+  & > .el-h3 {
+    margin-top: var(--gap-block);
+  }
+
+  h4 {
+    font: 700 var(--size-16) / 1.6 var(--family-sans);
+  }
+
+  & > :is(.el-h2, .el-h3, .el-h4) + * {
+    margin-top: var(--gap-heading-to-text);
+  }
+
+  // 図・表・コード・注記の前は少し離す
+  & > :is(.el-pre, .el-table, .el-div):not(:first-child) {
+    margin-top: var(--gap-text-to-figure);
+  }
+
+  p,
+  li {
+    line-height: 1.8;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  li + li {
+    margin-top: var(--space-1);
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  hr {
+    margin: var(--gap-section) 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  // コード
+  code {
+    font: 0.8125em var(--family-mono);
+    background: var(--color-background-neutral);
+    border: 0;
+    border-radius: var(--radius-4);
+    padding: 2px 5px;
+    color: var(--color-text);
+  }
+
+  pre {
+    font: var(--size-13) / 1.6 var(--family-mono);
+    background: var(--elevation-surface-sunken);
+    border: 0;
+    border-radius: var(--radius-8);
+    padding: var(--space-4);
+    overflow-x: auto;
+  }
+
+  pre > code,
+  figure[data-rehype-pretty-code-figure] pre > code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  // 表：横線だけ
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font: var(--font-ui);
+    margin: 0;
+  }
+
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-text-subtle);
+    padding: 10px var(--space-2);
+    border: 0;
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  td {
+    padding: 14px var(--space-2);
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+
+  .footnotes {
+    font: var(--font-caption);
+    color: var(--color-text-subtle);
+  }
+}
+
+// ============================================================================
+// 4. 部品
+// ============================================================================
+
+// ----- リンク：文中のリンクは青い文字と下線（色だけに頼らない）。訪問済みは紫 -----
+article a:not([role="anchor"]):not(.tag-link) {
+  color: var(--color-link);
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:visited {
+    color: var(--color-link-visited);
+  }
+
+  &:active {
+    color: var(--color-link-pressed);
+  }
+
+  &:visited:active {
+    color: var(--color-link-visited-pressed);
+  }
+}
+
+// マウスを重ねたとき：文字の色は変えない（Quartz の標準は --tertiary に変える）
+a:hover {
+  color: var(--secondary);
+}
+
+.folder-container:hover,
+.folder-icon:hover {
+  color: inherit;
+}
+
+// ----- 注記（components/section-message）：5種類。色は地とアイコンだけ -----
+.callout {
+  --bg: var(--color-background-information); // 情報：note, abstract, info, todo, tip, question, example, quote ほか
+  --color: var(--color-icon-information); // アイコンの色
+  border: none;
+  border-radius: var(--radius-8);
+  padding: 0 var(--space-4);
+  font: var(--font-ui);
+  line-height: 1.7;
+}
+
+.callout[data-callout="success"] {
+  --bg: var(--color-background-success);
+  --color: var(--color-icon-success);
+}
+
+.callout[data-callout="warning"] {
+  --bg: var(--color-background-warning);
+  --color: var(--color-icon-warning);
+}
+
+.callout[data-callout="failure"],
+.callout[data-callout="danger"],
+.callout[data-callout="bug"] {
+  --bg: var(--color-background-danger);
+  --color: var(--color-icon-danger);
+}
+
+.callout[data-callout="new"] {
+  --bg: var(--color-background-discovery);
+  --color: var(--color-icon-discovery);
+}
+
+.callout-title {
+  gap: var(--space-3);
+  padding: var(--space-4) 0 var(--space-1);
+}
+
+// 題名と本文はふつうの文字の色
+.callout-title > .callout-title-inner,
+.callout-title > .callout-title-inner > p {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.callout > .callout-content {
+  padding-bottom: var(--space-4);
+
+  p {
+    margin: 0;
+  }
+}
+
+// ----- タグ（components/label の tag）：縁だけで、地と文字に色を付けない -----
+a.internal.tag-link {
+  display: inline-block;
+  height: 20px;
+  padding: 0 var(--space-1);
+  font: 400 var(--size-12) / 18px var(--family-sans);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-4);
+  background: transparent;
+  white-space: nowrap;
+  vertical-align: middle;
+
+  &:hover {
+    color: var(--color-text);
+    background: var(--color-background-neutral-subtle-hovered);
+  }
+}
+
+// ページ情報の中のタグは、Quartz が外側にも地を付けるので外す
+.note-properties .multi-select-pill:has(a.note-properties-tag),
+.note-properties .multi-select-pill:has(a.note-properties-tag):hover {
+  background: transparent;
+  padding: 0;
+}
+
+// ----- ページのつながりのグラフ（foundations/figures）：点と線は中立、いまのページだけ chart-brand -----
+// Quartz はこのクラスの color を読んで点と線を描く（訪れたページの輪は上の --tertiary）
+.graph-view.color-fill,
+.graph-view.color-fill-tag {
+  color: var(--color-chart-neutral);
+}
+
+.graph-view.color-fill-focused {
+  color: var(--color-chart-brand);
+}
+
+.graph-view.color-line {
+  color: var(--color-border);
+}
+
+.graph-view.color-line-highlight {
+  color: var(--color-chart-neutral);
+}
+
+.graph-view.color-text {
+  color: var(--color-text);
+}
+
+// ----- Mermaid の図（foundations/figures「流れ図・関係図」） -----
+// Quartz はビルドのときに図を描き（pele）、色を --pele-* の変数から取る
+.mermaid,
+.mermaid-content {
+  --pele-bg: var(--elevation-surface); // 線の上の文字の地
+  --pele-fg: var(--color-text);
+  --pele-muted: var(--color-text-subtlest);
+  --pele-line: var(--color-border-bold);
+  --pele-surface: var(--elevation-surface-sunken);
+  --pele-surface-alt: var(--elevation-surface-sunken);
+  --pele-border: var(--color-border);
+  --pele-accent: var(--color-border-bold); // 目立たせるのは色ではなく太字で（仮）
+}
+
+.markdown-rendered pre:has(> code.mermaid),
+.markdown-rendered .mermaid-diagram {
+  background: none;
+  padding: 0;
 }
