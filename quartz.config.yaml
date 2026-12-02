@@ -91,3 +91,7 @@ plugins:
     enabled: true
     options:
       showReadingTime: false
+  # ページの一番下のフッター（Quartz の GitHub・Discord へのリンク）は出さない。
+  # TK Design Book にもフッターはなく、行き先は左ナビと検索にある
+  - source: "@quartz-community/footer"
+    enabled: false

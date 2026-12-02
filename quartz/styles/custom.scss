@@ -556,7 +556,8 @@ body {
   min-width: 0;
   max-width: calc(var(--layout-measure) + var(--layout-gutter));
   margin: var(--space-16) 0 0;
-  padding: 0 0 0 var(--layout-gutter);
+  // ページの終わりの余白は TK Design Book と同じ（フッターは出さない）
+  padding: 0 0 var(--layout-gutter) var(--layout-gutter);
   display: grid;
   gap: var(--space-8);
 
@@ -687,28 +688,6 @@ body {
   }
 }
 
-// ----- いちばん下 -----
-.page > #quartz-body > footer {
-  grid-row: 5;
-  grid-column: 2;
-  align-self: end;
-  margin: 0;
-  padding: var(--space-16) var(--layout-gutter) var(--space-12);
-  font: var(--font-caption);
-  color: var(--color-text-subtlest);
-  opacity: 1;
-
-  ul {
-    margin: var(--space-1) 0 0;
-    padding: 0;
-    gap: var(--space-3);
-  }
-
-  a {
-    color: var(--color-text-subtle);
-  }
-}
-
 // ----- 画面の幅ごと（Doc.astro と同じ切り替え） -----
 // 1100px 以下：目次を消す
 @media (max-width: 1100px) {
@@ -800,8 +779,7 @@ body {
 
   .page > #quartz-body .page-header,
   .page > #quartz-body .center > :is(article, .popover-hint),
-  .page > #quartz-body .page-footer,
-  .page > #quartz-body > footer {
+  .page > #quartz-body .page-footer {
     grid-column: 1 / -1;
   }
 
@@ -814,6 +792,10 @@ body {
     max-width: calc(var(--layout-measure) + 2 * var(--layout-gutter-tablet));
     padding-left: var(--layout-gutter-tablet);
     padding-right: var(--layout-gutter-tablet);
+  }
+
+  .page > #quartz-body .page-footer {
+    padding-bottom: var(--layout-gutter-tablet);
   }
 
   .page > #quartz-body .center > :is(article, .popover-hint) {
@@ -836,14 +818,17 @@ body {
   }
 
   .page > #quartz-body .center > :is(article, .popover-hint),
-  .page > #quartz-body .page-footer,
-  .page > #quartz-body > footer {
+  .page > #quartz-body .page-footer {
     padding-left: var(--layout-gutter-mobile);
     padding-right: var(--layout-gutter-mobile);
   }
 
   .page > #quartz-body .center > :is(article, .popover-hint) {
     padding-top: var(--space-8);
+  }
+
+  .page > #quartz-body .page-footer {
+    padding-bottom: var(--space-8);
   }
 }
 
