@@ -93,3 +93,8 @@ plugins:
   # TK Design Book にもフッターはなく、行き先は左ナビと検索にある
   - source: "@quartz-community/footer"
     enabled: false
+  # 検索の窓は Atlassian の検索と同じ1列にする（右の中身のプレビューは出さない）。見た目は custom.scss
+  - source: "@quartz-community/search"
+    enabled: true
+    options:
+      enablePreview: false
