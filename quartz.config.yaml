@@ -1,0 +1,6 @@
+extends: default
+configuration:
+  pageTitle: 学習Wiki
+  locale: ja-JP
+  baseUrl: taisei6.github.io/wiki
+  analytics: null
