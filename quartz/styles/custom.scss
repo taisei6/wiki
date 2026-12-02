@@ -1,0 +1,107 @@
+@use "./variables.scss" as *;
+
+// 共通デザインガイドライン（~/Projects/_ai-principles/design-guidelines.md）の値を当てはめる。
+// 章の番号はガイドラインの章。
+
+// 1章 書体：Webフォントは使わず、端末にある書体で表示する
+:root {
+  --bodyFont: "Helvetica Neue", Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
+  --headerFont: "Helvetica Neue", Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
+  --titleFont: "Helvetica Neue", Helvetica, Arial, YuGothic, "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif !important;
+  --codeFont: ui-monospace, Menlo, Consolas, monospace !important;
+}
+
+// 1章 本文：16px、行送り1.8倍、游ゴシックは Medium、禁則は厳しく
+body {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  line-break: strict;
+}
+
+// 1章 1行の字数：文章は目安30字、表と図は上限40字
+.center article {
+  max-width: 40em;
+
+  > p,
+  > ul,
+  > ol,
+  > blockquote,
+  > h1,
+  > h2,
+  > h3,
+  > h4 {
+    max-width: 30em;
+  }
+}
+
+// 1章・3章 見出し：1.2倍ずつ、行送り1.4倍、上の余白を下より大きく
+article h1,
+.article-title {
+  font-size: 28px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+article h2 {
+  font-size: 23px;
+  line-height: 1.4;
+  font-weight: 700;
+  margin: 30px 0 12px;
+}
+
+article h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 700;
+  margin: 25px 0 10px;
+}
+
+// 3章 段落：字下げせず、段落のあいだは半行（14px）
+article p {
+  margin: 0 0 14px;
+}
+
+article li {
+  margin: 4px 0;
+}
+
+// 3章 図・表の上下は24px
+article .table-container,
+article pre,
+article .katex-display,
+article figure,
+article pre:has(> code.mermaid) {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+// 1章 注釈・キャプション：13px、行送り1.6倍
+.content-meta,
+article .footnotes,
+.page-footer,
+footer {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+// 2章 罫線は薄いグレー
+article table {
+  th,
+  td {
+    border-color: var(--lightgray);
+  }
+}
+
+article hr {
+  border-color: var(--lightgray);
+}
+
+// 3章 画面の左右の余白：スマホは16px
+@media #{$mobile} {
+  .center,
+  .page > #quartz-body .center {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

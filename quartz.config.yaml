@@ -4,3 +4,33 @@ configuration:
   locale: ja-JP
   baseUrl: taisei6.github.io/wiki
   analytics: null
+  theme:
+    # 共通デザインガイドライン：Webフォントは使わない。書体は quartz/styles/custom.scss で指定する
+    fontOrigin: local
+    typography:
+      header: Helvetica
+      body: Helvetica
+      code: Menlo
+    colors:
+      # 明るい背景：ガイドライン 2章の色
+      lightMode:
+        light: "#FFFFFF"
+        lightgray: "#D0D0D0"
+        gray: "#706D65"
+        darkgray: "#23221E"
+        dark: "#23221E"
+        secondary: "#005AFF"
+        tertiary: "#0046C7"
+        highlight: rgba(0, 90, 255, 0.08)
+        textHighlight: "#FFCA8088"
+      # 暗い背景：ガイドラインでは未決のため Quartz の標準のまま
+      darkMode:
+        light: "#161618"
+        lightgray: "#393639"
+        gray: "#7f7f7f"
+        darkgray: "#d4d4d4"
+        dark: "#ebebec"
+        secondary: "#7b97aa"
+        tertiary: "#84a59d"
+        highlight: rgba(143, 159, 169, 0.15)
+        textHighlight: "#b3aa0288"
