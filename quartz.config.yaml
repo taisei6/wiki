@@ -54,12 +54,10 @@ plugins:
         - folder
         - name
   # 骨格は TK Design Book と同じにする：右の列は目次だけ。
-  # グラフとバックリンクは本文の下に置く
+  # 本文の下はバックリンクだけ（Atlassian の Related と同じく文字のリンクで示す）。
+  # グラフは、リンク元は一覧に、リンク先は本文にあって重なるので出さない
   - source: "@quartz-community/graph"
-    enabled: true
-    layout:
-      position: afterBody
-      priority: 10
+    enabled: false
   - source: "@quartz-community/backlinks"
     enabled: true
     layout:

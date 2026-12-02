@@ -515,8 +515,8 @@ body {
   color: var(--color-text-subtle);
 }
 
-// 一覧（.page-listing）の中の div には当てない
-.page > #quartz-body .center > .popover-hint > div:not(.page-listing) > div {
+// タグごとのまとまり（中に一覧を持つ div）だけに当てる。記事の本文（.markdown-rendered の中）には当てない
+.page > #quartz-body .center > .popover-hint > div > div:has(> .page-listing) {
   margin-top: var(--space-10);
 
   & > h2 {
@@ -555,44 +555,53 @@ body {
   box-sizing: border-box;
   min-width: 0;
   max-width: calc(var(--layout-measure) + var(--layout-gutter));
-  margin: var(--space-16) 0 0;
+  margin: var(--gap-section) 0 0;
   // ページの終わりの余白は TK Design Book と同じ（フッターは出さない）
   padding: 0 0 var(--layout-gutter) var(--layout-gutter);
-  display: grid;
-  gap: var(--space-8);
+}
+
+// バックリンク：Atlassian の Related と同じく、本文の h2 の区画と同じ形（上に線、同じ大きさの見出し）
+// にし、リンクは本文のリンクと同じ青と下線にする
+.page-footer .backlinks {
+  padding-top: var(--gap-section);
+  border-top: 1px solid var(--color-border);
 
   h3 {
     margin: 0 0 var(--space-2);
-    font: 700 var(--size-13) / 1.55 var(--family-sans);
+    font: var(--font-h2);
     color: var(--color-text);
   }
-}
 
-.page-footer .graph .graph-outer {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-8);
-}
-
-.page-footer .backlinks ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font: var(--font-ui);
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font: var(--font-body);
+  }
 
   li {
     margin: 0;
   }
 
-  a {
-    display: block;
-    padding: var(--space-1) 0;
-    color: var(--color-text-subtle);
-    background: none;
-    font-weight: 400;
-    text-decoration: none;
+  li + li {
+    margin-top: var(--space-1);
+  }
 
-    &:hover {
-      color: var(--color-text);
+  a {
+    color: var(--color-link);
+    background: none;
+    padding: 0;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:visited {
+      color: var(--color-link-visited);
+    }
+
+    &:active {
+      color: var(--color-link-pressed);
     }
   }
 }
@@ -1094,29 +1103,6 @@ a.internal.tag-link {
 .note-properties .multi-select-pill:has(a.note-properties-tag):hover {
   background: transparent;
   padding: 0;
-}
-
-// ----- ページのつながりのグラフ（foundations/figures）：点と線は中立、いまのページだけ chart-brand -----
-// Quartz はこのクラスの color を読んで点と線を描く（訪れたページの輪は上の --tertiary）
-.graph-view.color-fill,
-.graph-view.color-fill-tag {
-  color: var(--color-chart-neutral);
-}
-
-.graph-view.color-fill-focused {
-  color: var(--color-chart-brand);
-}
-
-.graph-view.color-line {
-  color: var(--color-border);
-}
-
-.graph-view.color-line-highlight {
-  color: var(--color-chart-neutral);
-}
-
-.graph-view.color-text {
-  color: var(--color-text);
 }
 
 // ----- Mermaid の図（foundations/figures「流れ図・関係図」） -----
