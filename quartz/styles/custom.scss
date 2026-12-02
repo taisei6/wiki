@@ -28,9 +28,11 @@
   // Quartz は --secondary をサイト名・パンくず・メニュー・バックリンク・タグの文字に使う。
   // ナビは青くしないので本文の色にし、文中のリンクだけ下の「リンク」で青にする
   --secondary: var(--color-text);
-  --tertiary: var(--color-text-selected); // メニューの現在地、マウスを重ねたとき
+  // Quartz は --tertiary を、グラフの訪れたページの輪、検索で当たった語の地、マウスを重ねたときの文字に使う。
+  // グラフの点は中立の色にする決まりなので中立にし、マウスを重ねたときの文字は下の「マウスを重ねたとき」で戻す
+  --tertiary: var(--color-chart-neutral);
   --highlight: var(--color-background-neutral-subtle-hovered); // 押せるものに重ねる面
-  --textHighlight: var(--color-background-selected); // 文字の選択、==強調==（仮。ルールブックに決まりがない）
+  --textHighlight: var(--color-background-accent-yellow-subtler); // ==語== のハイライト（文字はふつうの色）
 }
 
 // フォーカス：青い 2px の枠を 2px 離して付ける
@@ -158,6 +160,189 @@ footer a {
 
   :root:not([saved-theme="dark"]) &:visited:active {
     color: var(--color-link-visited-pressed);
+  }
+}
+
+// ===== Wiki 特有の部品（TK Design Book の「媒体ごとの違い → Wiki（Quartz）」） =====
+// 色は明るい表示だけに当てる。形（角・余白・縁の有無）は両方に当てる
+
+// マウスを重ねたとき：文字の色は変えない（Quartz の標準は --tertiary に変える）
+:root:not([saved-theme="dark"]) {
+  a:hover {
+    color: var(--secondary);
+  }
+
+  .folder-container:hover,
+  .folder-icon:hover {
+    color: inherit;
+  }
+}
+
+// 選んだ文字の範囲は、ブラウザの既定の色のまま（foundations/color「文中のハイライト」）
+::selection {
+  background: revert;
+  color: revert;
+}
+
+// 注記（callout）：components/section-message。5種類にまとめ、色は地とアイコンだけ。
+// 枠線なし、角 8px、余白 16px、アイコンと文字の間 12px
+.callout {
+  border: none;
+  border-radius: var(--radius-8);
+  padding: 0 var(--space-4);
+}
+
+.callout-title {
+  gap: var(--space-3);
+}
+
+.callout-title .callout-title-inner {
+  font-weight: 700;
+}
+
+:root:not([saved-theme="dark"]) {
+  // 情報：note, abstract, info, todo, tip, question, example, quote と、知らない種類すべて
+  .callout {
+    --bg: var(--color-background-information);
+    --color: var(--color-icon-information); // アイコンの色
+  }
+
+  .callout[data-callout="success"] {
+    --bg: var(--color-background-success);
+    --color: var(--color-icon-success);
+  }
+
+  .callout[data-callout="warning"] {
+    --bg: var(--color-background-warning);
+    --color: var(--color-icon-warning);
+  }
+
+  .callout[data-callout="failure"],
+  .callout[data-callout="danger"],
+  .callout[data-callout="bug"] {
+    --bg: var(--color-background-danger);
+    --color: var(--color-icon-danger);
+  }
+
+  .callout[data-callout="new"] {
+    --bg: var(--color-background-discovery);
+    --color: var(--color-icon-discovery);
+  }
+
+  // 題名と本文はふつうの文字の色
+  .callout-title > .callout-title-inner,
+  .callout-title > .callout-title-inner > p {
+    color: var(--color-text);
+  }
+}
+
+// タグ：components/label の tag。縁だけで、地と文字に色を付けない
+a.internal.tag-link {
+  display: inline-block;
+  height: 20px;
+  padding: 0 var(--space-1);
+  font: 400 var(--size-12) / 18px var(--family-sans);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-4);
+  background: transparent;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+:root:not([saved-theme="dark"]) a.internal.tag-link {
+  color: var(--color-text);
+
+  &:hover {
+    color: var(--color-text);
+    background: var(--color-background-neutral-subtle-hovered);
+  }
+}
+
+// ページ情報（Properties）の中のタグは、Quartz が外側にも地を付けるので外す
+.note-properties .multi-select-pill:has(a.note-properties-tag),
+.note-properties .multi-select-pill:has(a.note-properties-tag):hover {
+  background: transparent;
+  padding: 0;
+}
+
+// メニューの現在地：components/navigation-bar。選択中の地・選択中の文字・太字・左端の 2×12px の印
+.explorer-content ul li > a.active {
+  position: relative;
+  display: inline-block;
+  padding: 0 var(--space-2) 0 var(--space-3);
+  margin-left: calc(-1 * var(--space-3));
+  border-radius: var(--radius-6);
+  font-weight: 600;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: 12px;
+    margin-top: -6px;
+    border-radius: 0 2px 2px 0;
+  }
+}
+
+// 一番上の段には左の余白がなく、はみ出した分が切れるので、左にずらさない
+.explorer-content ul.explorer-ul > li > a.active {
+  margin-left: 0;
+}
+
+:root:not([saved-theme="dark"]) .explorer-content ul li > a.active {
+  background: var(--color-background-selected);
+  color: var(--color-text-selected);
+
+  &:hover {
+    background: var(--color-background-selected-hovered);
+  }
+
+  &::before {
+    background: var(--color-background-selected-bold);
+  }
+}
+
+// ページのつながりのグラフ：foundations/figures。点と線は中立、いまのページだけ --color-chart-brand。
+// Quartz はこのクラスの color を読んで点と線を描く（訪れたページの輪は上の --tertiary）
+:root:not([saved-theme="dark"]) {
+  .graph-view.color-fill,
+  .graph-view.color-fill-tag {
+    color: var(--color-chart-neutral);
+  }
+
+  .graph-view.color-fill-focused {
+    color: var(--color-chart-brand);
+  }
+
+  .graph-view.color-line {
+    color: var(--color-border);
+  }
+
+  .graph-view.color-line-highlight {
+    color: var(--color-chart-neutral);
+  }
+
+  .graph-view.color-text {
+    color: var(--color-text);
+  }
+}
+
+// Mermaid の図：foundations/figures「流れ図・関係図」。線と矢印は --color-border-bold、
+// 箱は地 --elevation-surface-sunken・縁 --color-border・文字 --color-text。
+// Quartz はビルドのときに図を描き（pele）、色を --pele-* の変数から取る
+:root:not([saved-theme="dark"]) {
+  .mermaid,
+  .mermaid-content {
+    --pele-bg: var(--elevation-surface); // 線の上の文字の地
+    --pele-fg: var(--color-text);
+    --pele-muted: var(--color-text-subtlest);
+    --pele-line: var(--color-border-bold);
+    --pele-surface: var(--elevation-surface-sunken);
+    --pele-surface-alt: var(--elevation-surface-sunken);
+    --pele-border: var(--color-border);
+    --pele-accent: var(--color-border-bold); // 目立たせるのは色ではなく太字で（仮）
   }
 }
 
