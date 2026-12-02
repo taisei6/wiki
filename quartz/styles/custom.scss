@@ -570,19 +570,22 @@ body {
   padding: var(--layout-gutter) var(--layout-gutter) 0 0;
 }
 
+// 目次：Atlassian（atlassian.design）の「Contents」の形と色にそろえる。
+// 各行の左に 1px の線を引き、いま読んでいる節だけ線と文字を選択の青にする。
+// 印を付けるのは plugins/toc-current（Quartz 標準の in-view は使わない）
 .sidebar.right .toc {
   position: sticky;
   top: calc(var(--layout-header) + var(--space-12));
-  font: var(--font-caption);
 
   .toc-header {
-    margin: 0 0 var(--space-2);
-    padding: 0;
+    margin: 0;
+    padding: 0 0 6px var(--space-3);
+    border-left: 1px solid var(--color-border);
     pointer-events: none;
 
     h3 {
       margin: 0;
-      font: 700 var(--size-13) / 1.55 var(--family-sans);
+      font: 600 var(--size-12) / 16px var(--family-sans);
       color: var(--color-text);
     }
 
@@ -596,49 +599,52 @@ body {
     margin: 0;
     padding: 0;
     max-height: none;
-    border-left: 1px solid var(--color-border);
     -webkit-mask-image: none;
     mask-image: none;
 
     li {
       margin: 0;
+      padding: 6px 0 6px var(--space-3);
+      border-left: 1px solid var(--color-border);
     }
 
     li > a {
       display: block;
-      margin-left: -1px;
-      padding: var(--space-1) 0 var(--space-1) var(--space-3);
-      border-left: 2px solid transparent;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font: 500 var(--size-12) / 16px var(--family-sans);
       color: var(--color-text-subtlest);
       opacity: 1;
-      font-weight: 400;
       text-decoration: none;
       background: none;
 
       &:hover {
-        color: var(--color-text);
-      }
-
-      &.in-view {
-        color: var(--color-text);
-        font-weight: 600;
-        border-left-color: var(--color-text);
+        color: var(--color-text-subtle);
+        text-decoration: underline;
       }
     }
 
+    // 小見出しは 16px 下げる
     li.depth-1 > a {
-      padding-left: var(--space-6);
+      padding-left: var(--space-4);
     }
 
     li.depth-2 > a {
       padding-left: var(--space-8);
     }
 
-    // Quartz は見えている見出しをすべて in-view にする。印は一番上の1つだけにする
-    li:has(> a.in-view) ~ li > a.in-view {
-      color: var(--color-text-subtlest);
-      font-weight: 400;
-      border-left-color: transparent;
+    // Quartz が一覧の最後に置く空の行（はみ出しの検出用）。線が伸びないように消す
+    li.overflow-end {
+      display: none;
+    }
+
+    li:has(> a.is-current) {
+      border-left-color: var(--color-border-selected);
+    }
+
+    li > a.is-current {
+      color: var(--color-text-selected);
     }
   }
 }

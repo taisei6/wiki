@@ -71,3 +71,10 @@ plugins:
     enabled: false
   - source: "@quartz-community/reader-mode"
     enabled: false
+  # 目次の「いま読んでいる節」の印。Atlassian の目次と同じ決め方にするための自作プラグイン。
+  # 中身はこのリポジトリの plugins/toc-current（ビルドのたびに GitHub の main から取ってくる）
+  - source:
+      repo: github:taisei6/wiki
+      subdir: plugins/toc-current
+      name: toc-current
+    enabled: true
