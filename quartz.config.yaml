@@ -12,17 +12,18 @@ configuration:
       body: Helvetica
       code: Menlo
     colors:
-      # 明るい背景：ガイドライン 2章の色
+      # 明るい背景：ガイドライン 2章の色（無彩色の本体＋信号の橙1色）
+      # secondary はリンクなどの文字色。本文と同じ色にし、橙の下線は custom.scss で付ける
       lightMode:
         light: "#FFFFFF"
-        lightgray: "#D0D0D0"
-        gray: "#706D65"
-        darkgray: "#23221E"
-        dark: "#23221E"
-        secondary: "#005AFF"
-        tertiary: "#0046C7"
-        highlight: rgba(0, 90, 255, 0.08)
-        textHighlight: "#FFCA8088"
+        lightgray: "#E2E2E2"
+        gray: "#666666"
+        darkgray: "#222222"
+        dark: "#222222"
+        secondary: "#222222"
+        tertiary: "#B8400F"
+        highlight: "#F3F3F3"
+        textHighlight: "#F05A2433"
       # 暗い背景：ガイドラインでは未決のため Quartz の標準のまま
       darkMode:
         light: "#161618"

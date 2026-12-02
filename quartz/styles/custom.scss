@@ -102,6 +102,25 @@ article hr {
   border-color: var(--lightgray);
 }
 
+// 2章 リンク：文字は本文と同じ色にし、信号の橙（#F05A24）の下線で示す。
+// 見出しの横の印（role="anchor"）とタグは除く
+article a:not([role="anchor"]):not(.tag-link),
+.page-footer a,
+footer a {
+  color: var(--darkgray);
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-decoration-color: #f05a24;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--tertiary);
+  }
+}
+
 // 3章 画面の左右の余白：スマホは16px。Quartz の標準（#quartz-body の padding: 0 1rem）がすでに16pxなので、
 // 本文の列には余白を足さない
 @media #{$mobile} {
