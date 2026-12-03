@@ -217,7 +217,7 @@ body {
 
   // 下のキー操作の案内（Quartz の検索も ↑↓・Enter・Esc で動く）
   &::after {
-    content: "↑↓ 移動　　↵ 開く　　Esc 閉じる";
+    content: "↑↓ Navigate　　↵ Select　　Esc Close";
     flex: none;
     padding: var(--space-3) var(--space-6);
     border-top: 1px solid var(--color-border);

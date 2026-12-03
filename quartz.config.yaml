@@ -1,7 +1,8 @@
 extends: default
 configuration:
   pageTitle: TK Wiki
-  locale: ja-JP
+  # 画面の文言（目次、検索、日付など）は英語にする。本文のページは plugins/page-lang で日本語のページとして示す
+  locale: en-US
   baseUrl: taisei6.github.io/wiki
   analytics: null
   # リンクに重ねたときの中身の小窓は出さない（Atlassian のサイトのリンクにもない。押して移る）
@@ -80,6 +81,12 @@ plugins:
       repo: github:taisei6/wiki
       subdir: plugins/toc-current
       name: toc-current
+    enabled: true
+  # 本文のページを日本語のページとして示す（<html lang="ja">）。中身はこのリポジトリの plugins/page-lang
+  - source:
+      repo: github:taisei6/wiki
+      subdir: plugins/page-lang
+      name: page-lang
     enabled: true
   # ページのタグは、プロパティの箱をやめて、題名の下にタグだけを並べる。
   # note-properties は前置き（frontmatter）を読むので止めずに、箱だけ隠す
