@@ -1,6 +1,6 @@
 ---
 title: TK Design Book
-tags: [プロジェクト]
+tags: [記録]
 ---
 
 文書・図・Webページ・UIを作るときの、形と色のルールをまとめた公開サイト。https://taisei6.github.io/design/

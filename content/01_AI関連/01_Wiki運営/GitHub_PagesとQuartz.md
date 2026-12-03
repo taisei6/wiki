@@ -1,6 +1,6 @@
 ---
 title: GitHub PagesとQuartz
-tags: [知識]
+tags: [辞書]
 ---
 
 Markdown で書いたメモを、GitHub に置くだけで Web サイトとして公開する組み合わせ。Quartz がメモからサイトを組み立て、GitHub Pages が無料で公開する。このWiki自体がこの仕組みで動いている。
@@ -36,10 +36,6 @@ flowchart LR
 ## 関連
 
 - [[AIへの共通の指示ファイル]]
-
-## 自分の言葉で
-
-（まだ書いていません）
 
 ## 出典
 

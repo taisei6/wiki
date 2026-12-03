@@ -1,6 +1,6 @@
 ---
 title: AIへの共通の指示ファイル
-tags: [知識]
+tags: [辞書]
 ---
 
 Claude Code は `CLAUDE.md`、Codex は `AGENTS.md` という名前のファイルを、会話を始めるたびに自動で読み込む。ここに書いたことは、毎回の会話で守られる「常設の指示」になる。
@@ -36,10 +36,6 @@ Claude Code は `CLAUDE.md`、Codex は `AGENTS.md` という名前のファイ�
 
 - [[シンボリックリンク]]
 - [[Claude_Codeのフック|Claude Codeのフック]]：指示ではなく、仕組みで確実に止めたいときに使う
-
-## 自分の言葉で
-
-（まだ書いていません）
 
 ## 出典
 
