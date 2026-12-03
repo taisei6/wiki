@@ -23,7 +23,7 @@
   --gray: var(--color-text-subtlest); // 補足、日付
   --darkgray: var(--color-text); // 本文
   --dark: var(--color-text); // 題名、見出し
-  // Quartz は --secondary をサイト名・パンくず・メニュー・タグの文字に使う。ナビは青くしない
+  // Quartz は --secondary をサイト名・パンくず・メニュー・タグの文字に使う。ナビはブランドの色にしない
   --secondary: var(--color-text);
   // Quartz は --tertiary をグラフの訪れたページの輪、検索で当たった語の地、マウスを重ねたときの文字に使う。
   // グラフの点は中立の色にする決まりなので中立にする（マウスを重ねたときの文字は「部品」で戻す）
@@ -45,7 +45,7 @@ body {
   line-break: strict;
 }
 
-// フォーカスは青い 2px の枠を 2px 離して付ける
+// フォーカスは 2px の枠を 2px 離して付ける（ブランドの色ではなく青のまま。Atlassian も変えない）
 :focus-visible {
   outline: var(--border-width-focused) solid var(--color-border-focused);
   outline-offset: 2px;
@@ -777,7 +777,7 @@ body {
 }
 
 // バックリンク：Atlassian の Related と同じく、本文の h2 の区画と同じ形（上に線、同じ大きさの見出し）
-// にし、リンクは本文のリンクと同じ青と下線にする
+// にし、リンクは本文のリンクと同じ色と下線にする
 .page-footer .backlinks {
   padding-top: var(--gap-section);
   border-top: 1px solid var(--color-border);
@@ -829,7 +829,7 @@ body {
 }
 
 // 目次：Atlassian（atlassian.design）の「Contents」の形と色にそろえる。
-// 各行の左に 1px の線を引き、いま読んでいる節だけ線と文字を選択の青にする。
+// 各行の左に 1px の線を引き、いま読んでいる節だけ線と文字を選択中の色にする。
 // 印を付けるのは plugins/toc-current（Quartz 標準の in-view は使わない）
 .sidebar.right .toc {
   position: sticky;
@@ -1208,7 +1208,7 @@ body {
 // 4. 部品
 // ============================================================================
 
-// ----- リンク：文中のリンクは青い文字と下線（色だけに頼らない）。読み物なので訪問済みの色は付けない（TK Design Book の Link） -----
+// ----- リンク：文中のリンクはリンクの色の文字と下線（色だけに頼らない）。読み物なので訪問済みの色は付けない（TK Design Book の Link） -----
 article a:not([role="anchor"]):not(.tag-link) {
   color: var(--color-link);
   background-color: transparent;
