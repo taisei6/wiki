@@ -11,6 +11,8 @@
 //    Atlassian のサイドナビは、まとまりの Overview を開くとその行を現在地にするので、
 //    フォルダのページを開いているときは、そのフォルダの行に印を付ける。
 //
+// あわせて、目次の見出しの文言を Atlassian と同じ「Contents」にする。
+//
 // 見た目は quartz/styles/custom.scss。
 // ビルドの手順がいらないように、そのまま動く JavaScript を dist/ に置いている。
 
@@ -71,7 +73,16 @@ function setupFolderCurrent() {
   window.addCleanup?.(() => observer.disconnect())
 }
 
+// 目次の見出しの文言を Atlassian と同じ「Contents」にする（Quartz には文言を変える設定がない）。
+// 見た目は custom.scss が先に Contents にしているので、ここでは読み上げ用の文字をそろえる
+function renameTocHeader() {
+  document.querySelectorAll(".toc-header h3").forEach((h) => {
+    h.textContent = "Contents"
+  })
+}
+
 document.addEventListener("nav", () => {
+  renameTocHeader()
   setupTocCurrent()
   setupFolderCurrent()
 })

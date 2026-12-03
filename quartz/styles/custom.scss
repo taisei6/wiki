@@ -841,10 +841,20 @@ body {
     border-left: 1px solid var(--color-border);
     pointer-events: none;
 
+    // 見出しの文言は Atlassian と同じ「Contents」にする。Quartz には文言を変える設定がないので、
+    // h3 の文字（Table of Contents）は大きさ 0 で隠し、::before で Contents を出す。
+    // 読み上げ用の h3 の文字は plugins/toc-current が Contents に差し替える
     h3 {
       margin: 0;
-      font: 600 var(--size-12) / 16px var(--family-sans);
-      color: var(--color-text);
+      font-size: 0;
+
+      &::before {
+        content: "Contents";
+        content: "Contents" / ""; // 読み上げでは ::before を読まない（h3 の文字と二重にしない）
+        display: block;
+        font: 600 var(--size-12) / 16px var(--family-sans);
+        color: var(--color-text);
+      }
     }
 
     .fold {
