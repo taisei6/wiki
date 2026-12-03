@@ -478,8 +478,11 @@ body {
   }
 }
 
-// 現在地：選択中の地・選択中の文字・左端の 2×12px の印（Atlassian のサイドナビと同じ。太さはほかの行と同じ 500）
-.explorer .explorer-content li > a.active {
+// 現在地：選択中の地・選択中の文字・左端の 2×12px の印（Atlassian のサイドナビと同じ。太さはほかの行と同じ 500）。
+// フォルダのページを開いているときは、そのフォルダの行にも付ける（印 is-current は plugins/toc-current が付ける。
+// 一番上の段のセクションは見出しなので付けない）
+.explorer .explorer-content li > a.active,
+.explorer .explorer-content .folder-outer .folder-container.is-current {
   background: var(--color-background-selected);
   color: var(--color-text-selected);
 
@@ -497,6 +500,12 @@ body {
     margin-top: -6px;
     background: var(--color-background-selected-bold);
   }
+}
+
+// フォルダの行は名前が中の div > a にあるので、文字の色をそこにも当てる
+.explorer .explorer-content .folder-outer .folder-container.is-current div,
+.explorer .explorer-content .folder-outer .folder-container.is-current .folder-button {
+  color: var(--color-text-selected);
 }
 
 // ----- 題名の帯（Band.astro）：パンくず・題名・更新日・ページ情報 -----

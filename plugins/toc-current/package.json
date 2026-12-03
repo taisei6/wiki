@@ -1,7 +1,7 @@
 {
   "name": "toc-current",
   "version": "1.0.0",
-  "description": "目次の「いま読んでいる節」に印を付ける（Atlassian の目次と同じ決め方）",
+  "description": "目次のいま読んでいる節と、左ナビのいま開いているフォルダに印を付ける（Atlassian と同じ決め方）",
   "type": "module",
   "private": true,
   "exports": {
