@@ -11,7 +11,7 @@
 //    Atlassian のサイドナビは、まとまりの Overview を開くとその行を現在地にするので、
 //    フォルダのページを開いているときは、そのフォルダの行に印を付ける。
 //
-// あわせて、目次の見出しの文言を Atlassian と同じ「Contents」にする。
+// あわせて、目次の見出し（Contents）と検索欄の薄い文字（Search TK Wiki）の文言を Atlassian に合わせる。
 //
 // 見た目は quartz/styles/custom.scss。
 // ビルドの手順がいらないように、そのまま動く JavaScript を dist/ に置いている。
@@ -81,8 +81,18 @@ function renameTocHeader() {
   })
 }
 
+// 検索欄の薄い文字も、Atlassian（Search the Atlassian Design System）と同じくサイト名を入れる。
+// 検索の窓は押してから開くので、差し替える前の文言が見えることはない
+function renameSearchPlaceholder() {
+  document.querySelectorAll(".search-bar").forEach((input) => {
+    input.placeholder = "Search TK Wiki"
+    input.setAttribute("aria-label", "Search TK Wiki")
+  })
+}
+
 document.addEventListener("nav", () => {
   renameTocHeader()
+  renameSearchPlaceholder()
   setupTocCurrent()
   setupFolderCurrent()
 })

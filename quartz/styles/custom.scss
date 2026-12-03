@@ -238,6 +238,12 @@ body {
     border: 0;
     border-radius: 0;
     box-shadow: none;
+
+    // 薄い文字（Search TK Wiki）は Atlassian と同じ subtlest。文言は plugins/toc-current が差し替える
+    &::placeholder {
+      color: var(--color-text-subtlest);
+      opacity: 1;
+    }
   }
 
   & > .search-prompt > .search-layout {
