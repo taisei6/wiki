@@ -9,18 +9,44 @@ AI（Claude Code と Codex）に共通の行動原則を持たせ、AIとの作�
 
 ```mermaid
 flowchart LR
-    P["行動原則<br>（1つのファイル）"] -->|取り込み| CC[Claude Code]
-    P -->|シンボリックリンク| CX[Codex]
-    CC -->|スキルに沿って書く| W["学習Wiki<br>（Markdown）"]
-    W -->|push| GA["GitHub Actions<br>＋ Quartz"]
-    GA --> S[公開サイト]
-    CC -.->|身についたことだけ| M["身についたことの記録<br>（非公開）"]
+    subgraph PRIV[非公開のリポジトリ]
+        direction TB
+        P["<b>行動原則</b><br>（1つのファイル）"]
+        SK["スキル<br>wiki-write など"]
+        M[身についたことの記録]
+    end
+    subgraph AI[AI]
+        direction TB
+        CC[Claude Code]
+        CX[Codex]
+    end
+    subgraph PUB[公開のリポジトリ]
+        W["学習Wiki<br>（Markdown）"]
+    end
 ```
 
 - 行動原則、スキル、身についたことの記録は、非公開のリポジトリに置く。公開するのはWikiだけ。
 - 削除の操作には、フックで確認画面を出す（下の判断の記録）。
 
+### 読んで書く流れ
+
+```mermaid
+flowchart LR
+    P[行動原則とスキル] -->|読む| AI[Claude Code・Codex]
+    AI -->|書く| W[学習Wiki]
+    W -->|push| S[公開サイト]
+```
+
+Claude Code は行動原則を取り込みで、Codex はシンボリックリンクで読む。公開は GitHub Actions と Quartz が行う（[[GitHub_PagesとQuartz|GitHub PagesとQuartz]]）。
+
 ## 判断の記録
+
+### 2026-12-03 図の作り方を決めた
+
+- 何をしたか：図の形を問いで選ぶことにした。「何でできている？」は入れ子にして矢印を使わない。「どう動く？」は矢印でつなぐ。主役は1つだけ太字にし、言葉は部品のすぐそばに書く。この決まりに合わせて、構造なのに矢印を使っていた図を、入れ子に描き直した。
+- なぜ：矢印のある図は、働きや順番として読まれる。構造の図に矢印を付けると、「何かが流れる」と取り違えられる。ChatGPT の Intelligent UI（質問に合わせて答えの形を変える）も参考にした。
+- 選ばなかった案：Wiki の図を、ボタンで動かせる図にする案。わかりやすいが、Quartz では部品を自作する必要があるので、今はチャットの説明でだけ使う。
+- 関係する知識：（図の研究のページは、まだ書いていない）
 
 ### 2026-12-03 ページの型を、図を中心にした4つにした
 
