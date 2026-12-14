@@ -1,5 +1,5 @@
 ---
-title: パート組み替え DJ（stem-dj）
+title: Stem DJ
 tags: [記録]
 ---
 
